@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uji Koneksi Supabase — ADA</title>
+<style>
+:root{font-family:Manrope,Arial,sans-serif;color:#17233a;background:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;padding:32px 16px}.panel{max-width:760px;margin:30px auto;background:white;border:1px solid #e3e8f0;border-radius:18px;padding:28px;box-shadow:0 14px 40px #17233a10}
+h1{font-size:24px;margin:0 0 8px}.muted{color:#68758b;line-height:1.6}.status{margin:18px 0;padding:14px 16px;border-radius:12px;background:#eef2f7;color:#334155}
+.status.ok{background:#e7f7f0;color:#087b57}.status.bad{background:#fff0f0;color:#b42318}
+.row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #edf0f5}.row:last-child{border:0}.label{color:#64748b}.value{font-weight:700;text-align:right}
+button{border:0;border-radius:10px;background:#172b50;color:#fff;padding:12px 18px;font-weight:700;cursor:pointer;margin-top:18px}
+small{display:block;margin-top:18px;color:#8b95a5;line-height:1.5}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<main class="panel">
+<h1>Uji Koneksi Supabase ADA</h1>
+<p class="muted">Halaman ini hanya memeriksa apakah website dapat menghubungi Supabase dan membaca tabel publik. Tidak mengubah atau menghapus data.</p>
+<div id="overall" class="status">Sedang menyiapkan pemeriksaan…</div>
+<div class="row"><span class="label">Supabase Client</span><span class="value" id="client">Menunggu</span></div>
+<div class="row"><span class="label">Tabel categories</span><span class="value" id="categories">Belum diuji</span></div>
+<div class="row"><span class="label">Tabel products</span><span class="value" id="products">Belum diuji</span></div>
+<div class="row"><span class="label">Data produk published</span><span class="value" id="published">Belum diuji</span></div>
+<button id="retry">Ulangi pemeriksaan</button>
+<small>Jika halaman dibuka langsung melalui file:// dan pemeriksaan gagal karena origin/CORS, jalankan folder ini melalui localhost (misalnya VS Code Live Server). Publishable key aman untuk client-side dengan RLS aktif; jangan pernah menaruh Secret key di sini.</small>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+async function run(){
+  $('overall').className='status';$('overall').textContent='Sedang memeriksa koneksi…';
+  ['client','categories','products','published'].forEach(id=>$(id).textContent='Memeriksa…');
+  try{
+    if(!window.supabase?.createClient) throw new Error('Library Supabase gagal dimuat. Periksa koneksi internet.');
+    if(!window.ADA_SUPABASE_URL||!window.ADA_SUPABASE_PUBLISHABLE_KEY) throw new Error('Project URL atau Publishable Key belum terpasang.');
+    const db=window.supabase.createClient(window.ADA_SUPABASE_URL,window.ADA_SUPABASE_PUBLISHABLE_KEY);
+    $('client').textContent='Berhasil dibuat';
+    const [cats,prods,pubs]=await Promise.all([
+      db.from('categories').select('id',{count:'exact',head:true}),
+      db.from('products').select('id',{count:'exact',head:true}),
+      db.from('products').select('id',{count:'exact',head:true}).eq('status','published')
+    ]);
+    for(const [name,res] of [['categories',cats],['products',prods],['published',pubs]]){
+      if(res.error) throw new Error(name+': '+res.error.message);
+      $(name).textContent=(res.count??0)+' data';
+    }
+    $('overall').className='status ok';
+    $('overall').textContent='Koneksi berhasil. Supabase dapat dihubungi dan ketiga query publik berhasil.';
+  }catch(e){
+    $('overall').className='status bad';
+    $('overall').textContent='Pemeriksaan belum berhasil: '+(e.message||String(e));
+    if($('client').textContent==='Memeriksa…') $('client').textContent='Gagal';
+  }
+}
+$('retry').addEventListener('click',run);run();
+</script>
+</body></html>
