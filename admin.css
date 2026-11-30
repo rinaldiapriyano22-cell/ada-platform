@@ -199,3 +199,40 @@
   .admin-field{font-size:13px}
   .admin-field input,.admin-field textarea,.admin-field select{font-size:13px}
 }
+
+
+/* Final high-readability overrides for Admin CRUD screens */
+.admin-page .admin-menu a{font-size:16px!important;line-height:1.5}
+.admin-page .admin-side-label{font-size:12px!important}
+.admin-page .admin-topbar h1{font-size:34px!important;line-height:1.25}
+.admin-page .admin-breadcrumb{font-size:12px!important}
+.admin-page .admin-section-heading h2{font-size:21px!important}
+.admin-page .admin-section-heading p{font-size:14px!important;line-height:1.7}
+.admin-page .admin-eyebrow{font-size:12px!important;letter-spacing:1.4px}
+.admin-page .admin-toolbar input{font-size:14px!important;min-height:44px}
+.admin-page .admin-muted{font-size:13px!important}
+.admin-page .admin-table th{font-size:13px!important;line-height:1.5;padding:16px 13px!important}
+.admin-page .admin-table td{font-size:16px!important;line-height:1.55;padding:17px 13px!important}
+.admin-page .admin-row-actions button{font-size:13px!important;padding:9px 12px!important}
+.admin-page .admin-primary-btn,.admin-page .admin-secondary-btn{font-size:14px!important;padding:13px 17px!important}
+.admin-page .admin-crud-message{font-size:14px!important;line-height:1.7}
+.admin-page .admin-empty{font-size:15px!important}
+.admin-page .admin-footer{font-size:12px!important}
+.admin-page .admin-account strong{font-size:13px!important}
+.admin-page .admin-account small{font-size:12px!important}
+.admin-page .admin-logout{font-size:12px!important;padding:8px 12px!important}
+.admin-page .admin-modal-head h2{font-size:22px!important}
+.admin-page .admin-field{font-size:15px!important;line-height:1.5}
+.admin-page .admin-field input,
+.admin-page .admin-field textarea,
+.admin-page .admin-field select{font-size:16px!important;line-height:1.5;min-height:48px;padding:13px!important}
+.admin-page .admin-field textarea{min-height:110px}
+.admin-page .admin-modal-actions .admin-primary-btn,
+.admin-page .admin-modal-actions .admin-secondary-btn{font-size:14px!important}
+@media(max-width:720px){
+ .admin-page .admin-menu a{font-size:14px!important}
+ .admin-page .admin-topbar h1{font-size:29px!important}
+ .admin-page .admin-table th{font-size:12px!important}
+ .admin-page .admin-table td{font-size:14px!important}
+ .admin-page .admin-field input,.admin-page .admin-field textarea,.admin-page .admin-field select{font-size:16px!important}
+}
