@@ -8,23 +8,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
 </head>
-<body class="admin-page">
+<body class="admin-page admin-auth-pending">
   <div class="admin-layout">
     <aside class="admin-sidebar">
       <a class="admin-brand" href="index.html" aria-label="ADA, kembali ke website publik">
-        <img src="assets/ada-brand.png" alt="Application Development Agency">
+        <img src="assets/ada-brand.png?v=20261130" alt="Application Development Agency">
       </a>
       <div class="admin-side-label">WORKSPACE</div>
       <nav class="admin-menu" aria-label="Navigasi admin">
-        <a class="active" href="#overview"><span class="admin-menu-icon">▦</span> Ringkasan</a>
-        <a href="#applications"><span class="admin-menu-icon">▣</span> Aplikasi</a>
-        <a href="#categories"><span class="admin-menu-icon">▤</span> Kategori</a>
-        <a href="#demos"><span class="admin-menu-icon">◇</span> Demo aplikasi</a>
+        <a class="active" href="admin.html"><span class="admin-menu-icon">▦</span> Ringkasan</a>
+        <a href="admin-applications.html"><span class="admin-menu-icon">▣</span> Aplikasi</a>
+        <a href="admin-categories.html"><span class="admin-menu-icon">▤</span> Kategori</a>
+        <a href="admin-demos.html"><span class="admin-menu-icon">◇</span> Demo aplikasi</a>
       </nav>
       <div class="admin-sidebar-bottom">
         <span class="admin-status-dot"></span>
-        <div><strong>Mode pratinjau</strong><small>Belum terhubung ke login</small></div>
+        <div class="admin-account"><strong data-admin-email>Memeriksa sesi...</strong><small>Administrator ADA</small><button type="button" data-admin-logout class="admin-logout">Keluar</button></div>
       </div>
     </aside>
 
@@ -49,35 +50,32 @@
       <section class="admin-stat-grid" aria-label="Ringkasan katalog">
         <article class="admin-stat-card">
           <div class="admin-stat-top"><span>Total aplikasi</span><span class="admin-stat-icon purple">▦</span></div>
-          <strong>03</strong><small>Seluruh aplikasi dalam katalog</small>
+          <strong data-stat="total-products">—</strong><small>Seluruh aplikasi dalam katalog</small>
         </article>
         <article class="admin-stat-card">
           <div class="admin-stat-top"><span>Dipublikasikan</span><span class="admin-stat-icon teal">✓</span></div>
-          <strong>01</strong><small>Aplikasi tampil di website</small>
+          <strong data-stat="published-products">—</strong><small>Aplikasi tampil di website</small>
         </article>
         <article class="admin-stat-card">
           <div class="admin-stat-top"><span>Draft konsep</span><span class="admin-stat-icon amber">◷</span></div>
-          <strong>02</strong><small>Belum dipublikasikan</small>
+          <strong data-stat="draft-products">—</strong><small>Belum dipublikasikan</small>
         </article>
         <article class="admin-stat-card">
           <div class="admin-stat-top"><span>Kategori</span><span class="admin-stat-icon blue">◇</span></div>
-          <strong>04</strong><small>Kelompok produk tersedia</small>
+          <strong data-stat="total-categories">—</strong><small>Kelompok produk tersedia</small>
         </article>
       </section>
 
       <section class="admin-content-card" id="applications">
         <div class="admin-section-heading">
           <div><span class="admin-eyebrow">PRODUCT MANAGEMENT</span><h2>Daftar aplikasi</h2><p>Ringkasan produk yang tersimpan dalam katalog ADA.</p></div>
-          <span class="admin-preview-tag">DATA CONTOH</span>
+          <span class="admin-preview-tag" data-dashboard-state>MEMUAT DATA</span>
         </div>
         <div class="admin-table-wrap">
           <table class="admin-table">
             <thead><tr><th>Nama aplikasi</th><th>Kategori</th><th>Platform</th><th>Status</th><th>Pratinjau</th></tr></thead>
-            <tbody>
-              <tr><td><div class="admin-product"><span class="admin-product-icon pink">TK</span><span><strong>TK Digital</strong><small>Administrasi dan perkembangan anak</small></span></div></td><td>Pendidikan</td><td>Web &amp; Mobile</td><td><span class="admin-badge published">Published</span></td><td><a class="admin-row-link" href="detail.html">Lihat detail ↗</a></td></tr>
-              <tr><td><div class="admin-product"><span class="admin-product-icon blue">BD</span><span><strong>Business Dashboard</strong><small>Ringkasan data operasional bisnis</small></span></div></td><td>Bisnis</td><td>Web App</td><td><span class="admin-badge draft">Draft</span></td><td><span class="admin-muted">Belum tersedia</span></td></tr>
-              <tr><td><div class="admin-product"><span class="admin-product-icon teal">WM</span><span><strong>Workflow Manager</strong><small>Pengelolaan tugas dan alur kerja</small></span></div></td><td>Produktivitas</td><td>Web App</td><td><span class="admin-badge draft">Draft</span></td><td><span class="admin-muted">Belum tersedia</span></td></tr>
-            </tbody>
+            <tbody id="dashboardProducts"><tr><td colspan="5" class="admin-empty">Memuat data aplikasi dari Supabase...</td></tr></tbody>
+
           </table>
         </div>
       </section>
@@ -85,16 +83,21 @@
       <section class="admin-bottom-grid">
         <article class="admin-content-card" id="categories">
           <div class="admin-section-heading compact"><div><span class="admin-eyebrow">ORGANIZATION</span><h2>Kategori produk</h2></div></div>
-          <div class="admin-category-list"><span>Pendidikan <b>01</b></span><span>Bisnis <b>01</b></span><span>Produktivitas <b>01</b></span><span>Retail dan POS <b>00</b></span></div>
+          <div class="admin-category-list" id="dashboardCategories"><span>Memuat kategori...</span></div>
         </article>
         <article class="admin-content-card admin-note-card" id="demos">
           <span class="admin-eyebrow">NEXT STEP</span><h2>Pengelolaan terhubung</h2>
-          <p>Halaman ini masih berupa rancangan antarmuka. Login Admin, tambah/edit/hapus produk, kategori, dan tautan demo akan diaktifkan setelah tahap desain disetujui.</p>
-          <div class="admin-note-foot"><span class="admin-status-dot"></span> Belum terhubung ke Supabase Auth dan CRUD</div>
+          <p>Kelola aplikasi, kategori, dan beberapa demo untuk setiap aplikasi melalui menu di sebelah kiri. Perubahan disimpan ke database Supabase sesuai kolom yang tersedia.</p>
+          <div class="admin-note-foot"><span class="admin-status-dot"></span> Workspace Admin terhubung ke Supabase</div>
         </article>
       </section>
       <footer class="admin-footer"><span>© 2026 Application Development Agency</span><span>Building Digital Solutions.</span></footer>
     </main>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-init.js"></script>
+  <script src="admin-auth.js"></script>
+  <script src="admin-dashboard.js"></script>
 </body>
 </html>
