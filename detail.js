@@ -1,36 +1,165 @@
-(function(){
-'use strict';
-const client=window.adaSupabase;
-const params=new URLSearchParams(location.search);
-const slug=params.get('product');
-const list=document.querySelector('.demo-list');
-const status=document.querySelector('#demoStatus');
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const labels={web:'Web Application',desktop:'Desktop Application',mobile_web:'Mobile Web',android:'Android Application'};
-const frameClass={web:'device-browser',desktop:'device-monitor',mobile_web:'device-phone',android:'device-android'};
-function card(d){
- const platform=d.platform_type||'web';
- const label=labels[platform]||'Application';
- const frame=frameClass[platform]||'device-browser';
- const image=d.preview_image_url?'<div class="demo-device '+frame+'"><div class="device-screen"><img src="'+esc(d.preview_image_url)+'" alt="Preview '+esc(d.demo_name)+'" loading="lazy"></div></div>':'<div class="demo-device '+frame+' demo-placeholder"><div class="device-screen"><span>Preview belum tersedia</span></div></div>';
- const href=esc(d.demo_url||'#');
- return '<article class="demo-card"><div class="demo-visual">'+image+'</div><div class="demo-meta"><span class="demo-platform">'+esc(label)+'</span><h3>'+esc(d.demo_name)+'</h3><p>'+esc(d.description||'Jelajahi pengalaman '+d.demo_name+'.')+'</p><a class="btn btn-card" href="'+href+'" target="_blank" rel="noopener">Buka Demo ↗</a></div></article>';
-}
-async function init(){
- if(!client){status.textContent='Koneksi database belum tersedia.';return;}
- if(!slug){status.textContent='Produk tidak ditemukan. Buka detail dari katalog.';list.innerHTML='';return;}
- try{
-  const {data:product,error:pErr}=await client.from('products').select('id,name,description,short_description').eq('slug',slug).maybeSingle();
-  if(pErr)throw pErr;
-  if(!product){status.textContent='Produk tidak ditemukan.';list.innerHTML='';return;}
-  document.querySelector('#productName').textContent=product.name;
-  document.querySelector('#productDescription').textContent=product.description||product.short_description||'';
-  const {data:demos,error:dErr}=await client.from('product_demos').select('id,demo_name,demo_url,description,platform_type,preview_image_url,sort_order').eq('product_id',product.id).eq('is_active',true).order('sort_order',{ascending:true});
-  if(dErr)throw dErr;
-  if(!demos?.length){status.textContent='Demo belum tersedia.';list.innerHTML='';return;}
-  status.textContent=demos.length+' demo tersedia';
-  list.innerHTML=demos.map(card).join('');
- }catch(err){console.error('ADA detail load error:',err);status.textContent='Demo belum dapat dimuat. Silakan coba beberapa saat lagi.';list.innerHTML='';}
-}
-init();
+/* ADA Detail Product — polished layout with live Supabase demo previews */
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const nameEl = $('#productName'), descEl = $('#productDescription');
+  const demoList = $('#demoList'), demoCount = $('#demoCount'), message = $('#detailMessage');
+  const menu = $('.menu-toggle'), nav = $('.site-header .nav');
+  if (menu && nav) menu.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+  });
+
+  const safeUrl = (value) => {
+    try { const u = new URL(value); return ['https:', 'http:'].includes(u.protocol) ? u.href : null; }
+    catch { return null; }
+  };
+  const platformInfo = {
+    web: { label: 'Web Application', frame: 'device-browser' },
+    desktop: { label: 'Desktop Application', frame: 'device-monitor' },
+    mobile_web: { label: 'Mobile Web', frame: 'device-phone' },
+    android: { label: 'Android Application', frame: 'device-android' }
+  };
+  const empty = (text) => {
+    demoList.replaceChildren();
+    const el = document.createElement('div');
+    el.className = 'demo-empty';
+    el.textContent = text;
+    demoList.append(el);
+    demoCount.textContent = '0 demo';
+  };
+
+  function createDemoCard(demo, index) {
+    const info = platformInfo[demo.platform_type] || platformInfo.web;
+    const card = document.createElement('article');
+    card.className = 'demo-card';
+
+    const stage = document.createElement('div');
+    stage.className = 'demo-device-stage';
+
+    const device = document.createElement('div');
+    device.className = 'demo-device ' + info.frame;
+    const screen = document.createElement('div');
+    screen.className = 'device-screen';
+
+    const previewUrl = safeUrl(demo.preview_image_url);
+    if (previewUrl) {
+      const img = document.createElement('img');
+      img.src = previewUrl;
+      img.alt = 'Screenshot ' + (demo.demo_name || 'demo aplikasi');
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', () => {
+        img.remove();
+        screen.classList.add('preview-unavailable');
+        screen.textContent = 'Screenshot belum dapat dimuat';
+      }, { once: true });
+      screen.append(img);
+    } else {
+      screen.classList.add('preview-unavailable');
+      screen.textContent = 'Preview belum tersedia';
+    }
+    device.append(screen);
+    stage.append(device);
+
+    const top = document.createElement('div');
+    top.className = 'demo-card-top';
+    const status = document.createElement('span');
+    status.className = 'demo-status';
+    status.textContent = 'AKTIF';
+    top.append(status);
+
+    const platform = document.createElement('span');
+    platform.className = 'demo-platform-label';
+    platform.textContent = info.label;
+
+    const title = document.createElement('h3');
+    title.textContent = demo.demo_name || 'Demo ' + (index + 1);
+
+    const copy = document.createElement('p');
+    copy.textContent = demo.description || 'Jelajahi pengalaman ' + (demo.demo_name || 'aplikasi') + '.';
+
+    const link = document.createElement('a');
+    const url = safeUrl(demo.demo_url);
+    link.className = 'demo-open' + (url ? '' : ' disabled');
+    link.textContent = url ? 'Buka Demo ↗' : 'URL belum tersedia';
+    if (url) {
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    } else {
+      link.setAttribute('aria-disabled', 'true');
+    }
+
+    card.append(stage, top, platform, title, copy, link);
+    return card;
+  }
+
+  async function load() {
+    const slug = new URLSearchParams(location.search).get('product');
+    if (!slug) {
+      nameEl.textContent = 'Produk tidak ditemukan';
+      descEl.textContent = 'Pilih produk melalui katalog ADA.';
+      empty('Tautan ini belum menyertakan identitas produk. Silakan kembali ke katalog.');
+      return;
+    }
+    if (!window.adaSupabase) {
+      nameEl.textContent = 'Produk belum dapat dimuat';
+      descEl.textContent = 'Koneksi data belum tersedia.';
+      empty('Koneksi Supabase belum berhasil. Periksa konfigurasi dan muat ulang halaman.');
+      return;
+    }
+
+    const { data: product, error: pError } = await window.adaSupabase
+      .from('products')
+      .select('id,name,slug,short_description,description,status,category_id,thumbnail_url')
+      .eq('slug', slug).maybeSingle();
+
+    if (pError || !product) {
+      console.error('ADA product query:', pError);
+      nameEl.textContent = 'Produk belum tersedia';
+      descEl.textContent = 'Produk belum dapat diakses melalui katalog publik.';
+      empty('Produk tidak ditemukan atau belum diizinkan untuk dibaca oleh pengunjung. Periksa status Published dan kebijakan RLS tabel products.');
+      return;
+    }
+
+    nameEl.textContent = product.name || 'Produk ADA';
+    descEl.textContent = product.description || product.short_description || 'Informasi produk akan segera diperbarui.';
+    document.title = (product.name || 'Detail Produk') + ' — ADA';
+    const thumbnail = $('#productThumbnail');
+    if (thumbnail) {
+      if (safeUrl(product.thumbnail_url)) thumbnail.src = product.thumbnail_url;
+      thumbnail.alt = 'Tampilan ' + (product.name || 'produk ADA');
+    }
+
+    const { data: demos, error: dError } = await window.adaSupabase
+      .from('product_demos')
+      .select('id,demo_name,demo_url,description,platform_type,preview_image_url,sort_order,is_active')
+      .eq('product_id', product.id)
+      .eq('is_active', true)
+      .order('sort_order', { ascending: true });
+
+    if (dError) {
+      console.error('ADA demo query:', dError);
+      empty('Daftar demo belum dapat dimuat. Periksa kebijakan SELECT publik pada tabel product_demos.');
+      return;
+    }
+
+    demoList.replaceChildren();
+    const rows = demos || [];
+    demoCount.textContent = rows.length + ' demo tersedia';
+    if (!rows.length) {
+      empty('Belum ada demo aktif untuk produk ini.');
+      return;
+    }
+    rows.forEach((demo, index) => demoList.append(createDemoCard(demo, index)));
+  }
+
+  load().catch((err) => {
+    console.error('ADA detail page error:', err);
+    empty('Terjadi kendala saat memuat halaman. Silakan muat ulang.');
+    if (message) {
+      message.hidden = false;
+      message.textContent = 'Jika masalah berlanjut, periksa koneksi Supabase dan Console browser.';
+    }
+  });
 })();
