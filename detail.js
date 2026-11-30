@@ -36,11 +36,16 @@
     demoList.replaceChildren();
     const rows = demos || []; demoCount.textContent = `${rows.length} demo tersedia`;
     if (!rows.length) { empty('Belum ada demo aktif untuk produk ini.'); return; }
-    const symbols = ['✦', '◈', '◎'];
+    const demoIcon = (name) => {
+      const key = (name || '').toLowerCase();
+      if (key.includes('admin')) return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      if (key.includes('guru') || key.includes('teacher')) return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 12v4.2c2.8 2.2 7.2 2.2 10 0V12M21 10v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="21" cy="18" r="1" fill="currentColor"/></svg>';
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.4-3 2.4-4.8 5.5-4.8s5.1 1.8 5.5 4.8M16 5.5a3 3 0 0 1 0 5.8M17 14.5c2.2.5 3.4 2 3.7 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    };
     rows.forEach((demo, i) => {
       const card = document.createElement('article'); card.className = 'demo-card';
       const top = document.createElement('div'); top.className = 'demo-card-top';
-      const icon = document.createElement('span'); icon.className = 'demo-icon'; icon.textContent = symbols[i % symbols.length];
+      const icon = document.createElement('span'); icon.className = 'demo-icon'; icon.setAttribute('aria-hidden','true'); icon.innerHTML = demoIcon(demo.demo_name);
       const state = document.createElement('span'); state.className = 'demo-status'; state.textContent = 'AKTIF'; top.append(icon, state);
       const title = document.createElement('h3'); title.textContent = demo.demo_name || `Demo ${i + 1}`;
       const copy = document.createElement('p'); copy.textContent = demo.description || `Lihat gambaran penggunaan ${demo.demo_name || 'area aplikasi'} pada ${product.name || 'produk ini'}.`;
