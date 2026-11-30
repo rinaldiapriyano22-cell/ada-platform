@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="admin.css">
 </head>
-<body class="admin-page">
+<body class="admin-page admin-auth-pending">
   <div class="admin-layout">
     <aside class="admin-sidebar">
       <a class="admin-brand" href="index.html" aria-label="ADA, kembali ke website publik">
@@ -25,7 +25,7 @@
       </nav>
       <div class="admin-sidebar-bottom">
         <span class="admin-status-dot"></span>
-        <div><strong>Mode pratinjau</strong><small>Belum terhubung ke login</small></div>
+        <div class="admin-account"><strong data-admin-email>Memeriksa sesi...</strong><small>Administrator ADA</small><button type="button" data-admin-logout class="admin-logout">Keluar</button></div>
       </div>
     </aside>
 
@@ -97,5 +97,9 @@
       <footer class="admin-footer"><span>© 2026 Application Development Agency</span><span>Building Digital Solutions.</span></footer>
     </main>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-init.js"></script>
+  <script src="admin-auth.js"></script>
 </body>
 </html>
