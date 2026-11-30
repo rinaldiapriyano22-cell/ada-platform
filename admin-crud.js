@@ -50,7 +50,7 @@ function fieldMarkup(f,value){
  const [key,label,type,required,options]=f;const req=required?'required':'';
  if(type==='textarea')return '<label class="admin-field admin-field-wide">'+label+'<textarea name="'+key+'" '+req+' rows="3">'+esc(value??'')+'</textarea></label>';
  if(type==='checkbox')return '<label class="admin-field admin-check"><input type="checkbox" name="'+key+'" '+(value?'checked':'')+'> '+label+'</label>';
- if(type==='select')return '<label class="admin-field">'+label+'<select name="'+key+'" '+req+'>'+options.map(o=>'<option value="'+o+'" '+(value===o?'selected':'')+'>'+o+'</option>').join('')+'</select></label>';
+ if(type==='select'){const labels={web:'Web Application',desktop:'Desktop Application',mobile_web:'Mobile Web',android:'Android Application'};return '<label class="admin-field">'+label+'<select name="'+key+'" '+req+'>'+options.map(o=>'<option value="'+o+'" '+(value===o?'selected':'')+'>'+(labels[o]||o)+'</option>').join('')+'</select></label>';}
  if(type==='category'||type==='product'){const list=type==='category'?categories:products;const prop=type==='category'?'id':'id';return '<label class="admin-field">'+label+'<select name="'+key+'" '+req+'><option value="">Pilih '+label.toLowerCase()+'</option>'+list.map(o=>'<option value="'+o[prop]+'" '+(value===o[prop]?'selected':'')+'>'+esc(o.name)+'</option>').join('')+'</select></label>';}
  return '<label class="admin-field">'+label+'<input name="'+key+'" type="'+(type==='number'?'number':type)+'" value="'+esc(value??(type==='number'?0:''))+'" '+req+'></label>';
 }
