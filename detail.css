@@ -62,3 +62,45 @@
 .demo-card:nth-child(2) .demo-icon{background:linear-gradient(145deg,#fff5df,#fceaf2);color:#a92c83}
 .demo-card:nth-child(3) .demo-icon{background:linear-gradient(145deg,#eaf7f1,#e9f0ff);color:#0b918b}
 @media(max-width:850px){.detail-visual{min-height:0}.detail-product-thumbnail{max-width:620px}}
+
+
+/* ADA demo cards: recognizable device mockups with a small TK Digital UI preview */
+.demo-card{min-height:330px;padding:16px 18px 18px;overflow:hidden}
+.demo-device-stage{height:154px;display:flex;align-items:center;justify-content:center;margin:-2px -2px 12px;border-radius:12px;background:linear-gradient(135deg,#f1f7ff 0%,#eef9f6 100%);overflow:hidden}
+.device-preview{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.device-frame{position:relative;background:#182b4c;border:5px solid #182b4c;border-radius:9px;padding:5px;box-shadow:0 9px 20px rgba(16,36,71,.18)}
+.device-screen{width:100%;height:100%;overflow:hidden;background:#fff;border-radius:3px;padding:5px}
+.device-preview.laptop .device-frame{width:78%;height:104px;border-radius:8px 8px 5px 5px}
+.device-preview.laptop .device-frame:after{content:"";position:absolute;height:6px;left:-7%;right:-7%;bottom:-10px;background:linear-gradient(#d9e2ee,#aebdce);border-radius:0 0 8px 8px}
+.device-preview.tablet .device-frame{width:63%;height:110px;border-width:6px;border-radius:11px}
+.device-preview.phone .device-frame{width:58px;height:116px;border-width:5px;border-radius:13px;padding:7px 4px}
+.device-preview.phone .device-screen{border-radius:6px;padding:4px 3px}
+.device-speaker{position:absolute;top:8px;width:13px;height:2px;background:#72819a;border-radius:3px}
+.device-home{position:absolute;bottom:5px;width:5px;height:5px;border:1px solid #8997aa;border-radius:50%}
+.mini-topbar{height:13px;display:flex;align-items:center;gap:3px;border-bottom:1px solid #edf1f6;margin-bottom:4px}
+.mini-brand{font-size:6px;font-weight:800;color:#12305b;margin-right:auto}
+.mini-topbar i{width:5px;height:5px;background:#dce5ef;border-radius:50%}
+.mini-layout{height:calc(100% - 17px);display:flex;gap:4px}
+.mini-sidebar{width:18%;background:#12305b;border-radius:3px;padding:5px 3px}
+.mini-sidebar b{display:block;height:3px;background:#8295af;border-radius:3px;margin-bottom:6px}
+.mini-content{flex:1;min-width:0}
+.mini-content>strong{display:block;width:45%;height:4px;background:#ad2f88;border-radius:3px;margin:2px 0 5px}
+.mini-stats{display:flex;gap:3px}.mini-stats i{height:15px;flex:1;background:#dff4ef;border-radius:3px}
+.mini-stats i:nth-child(2){background:#f8e5ef}.mini-stats i:nth-child(3){background:#e8eef9}
+.mini-panel{height:32px;margin-top:4px;background:#f2f6fb;border-radius:3px;padding:4px}
+.mini-bars{height:100%;display:flex;align-items:end;justify-content:space-around}
+.mini-bars b{width:9%;height:48%;background:#09b9ae;border-radius:2px 2px 0 0}
+.mini-bars b:nth-child(even){height:78%;background:#b33a8c}
+.mini-rows i{display:block;height:3px;margin-top:3px;background:#e9eef4;border-radius:3px}
+.mini-rows i:nth-child(2){width:80%}
+.device-preview.phone .mini-topbar{height:10px}.device-preview.phone .mini-brand{font-size:5px}
+.device-preview.phone .mini-sidebar{display:none}.device-preview.phone .mini-layout{height:calc(100% - 14px)}
+.device-preview.phone .mini-content>strong{width:70%;height:4px}
+.device-preview.phone .mini-stats i{height:13px}
+.device-preview.phone .mini-panel{height:27px}
+.device-caption{font-size:8px;letter-spacing:.9px;font-weight:800;color:#8292a7}
+.demo-card-top{margin:0 0 13px;min-height:23px}
+.demo-card h3{margin-bottom:6px}
+.demo-card p{margin-bottom:16px}
+@media(max-width:850px){.demo-card{min-height:320px}}
+@media(max-width:560px){.demo-card{min-height:315px}.demo-device-stage{height:150px}}
