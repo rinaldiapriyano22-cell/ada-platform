@@ -11,9 +11,9 @@ const config={
  categories:{table:'categories',title:'Kategori',select:'id,name,slug,description,sort_order,is_active,created_at',fields:[
   ['name','Nama kategori','text',true],['slug','Slug','text',true],['description','Deskripsi','textarea',false],['sort_order','Urutan tampil','number',false],['is_active','Kategori aktif','checkbox',false]
  ],columns:[['name','Nama kategori'],['slug','Slug'],['is_active','Status'],['sort_order','Urutan']]},
- demos:{table:'product_demos',title:'Demo aplikasi',select:'id,product_id,demo_name,demo_url,description,sort_order,is_active,created_at',fields:[
-  ['product_id','Aplikasi','product',true],['demo_name','Nama demo','text',true],['demo_url','URL demo','url',true],['description','Deskripsi','textarea',false],['sort_order','Urutan tampil','number',false],['is_active','Demo aktif','checkbox',false]
- ],columns:[['demo_name','Nama demo'],['product','Aplikasi'],['demo_url','URL demo'],['is_active','Status']]}
+ demos:{table:'product_demos',title:'Demo aplikasi',select:'id,product_id,demo_name,demo_url,description,platform_type,preview_image_url,sort_order,is_active,created_at',fields:[
+  ['product_id','Aplikasi','product',true],['demo_name','Nama demo','text',true],['platform_type','Jenis platform','select',true,['web','desktop','mobile_web','android']],['demo_url','URL demo','url',true],['preview_image_url','URL screenshot / preview','url',false],['description','Deskripsi','textarea',false],['sort_order','Urutan tampil','number',false],['is_active','Demo aktif','checkbox',false]
+ ],columns:[['demo_name','Nama demo'],['product','Aplikasi'],['platform_type','Platform'],['preview_image_url','Preview'],['demo_url','URL demo'],['is_active','Status']]}
 };
 const cfg=config[section];let rows=[],categories=[],products=[],editing=null;
 const message=(txt,error=false)=>{const n=$('crudMessage');n.textContent=txt;n.className='admin-crud-message '+(error?'is-error':'is-success');};
@@ -41,14 +41,16 @@ function render(){
  if(key==='is_active'||key==='is_featured')val=val?'Aktif':'Tidak';
  if(key==='status')val=val==='published'?'Published':'Draft';
  if(key==='demo_url')val='<a class="admin-row-link" href="'+esc(r.demo_url)+'" target="_blank" rel="noopener">Buka demo ↗</a>';
- return '<td>'+(key==='demo_url'?val:esc(val??'—'))+'</td>';
+ if(key==='preview_image_url')val=r.preview_image_url?'<a class="admin-row-link" href="'+esc(r.preview_image_url)+'" target="_blank" rel="noopener">Lihat gambar ↗</a>':'—';
+ if(key==='platform_type')val=({web:'Web Application',desktop:'Desktop Application',mobile_web:'Mobile Web',android:'Android Application'})[val]||val;
+ return '<td>'+(key==='demo_url'||key==='preview_image_url'?val:esc(val??'—'))+'</td>';
  }).join('')+'<td><div class="admin-row-actions"><button type="button" data-edit="'+r.id+'">Edit</button><button type="button" data-delete="'+r.id+'" class="danger">Hapus</button></div></td></tr>').join(''):'<tr><td colspan="'+(cfg.columns.length+1)+'" class="admin-empty">Belum ada data. Gunakan tombol Tambah untuk membuat data pertama.</td></tr>';
 }
 function fieldMarkup(f,value){
  const [key,label,type,required,options]=f;const req=required?'required':'';
  if(type==='textarea')return '<label class="admin-field admin-field-wide">'+label+'<textarea name="'+key+'" '+req+' rows="3">'+esc(value??'')+'</textarea></label>';
  if(type==='checkbox')return '<label class="admin-field admin-check"><input type="checkbox" name="'+key+'" '+(value?'checked':'')+'> '+label+'</label>';
- if(type==='select')return '<label class="admin-field">'+label+'<select name="'+key+'" '+req+'>'+options.map(o=>'<option value="'+o+'" '+(value===o?'selected':'')+'>'+o+'</option>').join('')+'</select></label>';
+ if(type==='select'){const labels={web:'Web Application',desktop:'Desktop Application',mobile_web:'Mobile Web',android:'Android Application'};return '<label class="admin-field">'+label+'<select name="'+key+'" '+req+'>'+options.map(o=>'<option value="'+o+'" '+(value===o?'selected':'')+'>'+(labels[o]||o)+'</option>').join('')+'</select></label>';}
  if(type==='category'||type==='product'){const list=type==='category'?categories:products;const prop=type==='category'?'id':'id';return '<label class="admin-field">'+label+'<select name="'+key+'" '+req+'><option value="">Pilih '+label.toLowerCase()+'</option>'+list.map(o=>'<option value="'+o[prop]+'" '+(value===o[prop]?'selected':'')+'>'+esc(o.name)+'</option>').join('')+'</select></label>';}
  return '<label class="admin-field">'+label+'<input name="'+key+'" type="'+(type==='number'?'number':type)+'" value="'+esc(value??(type==='number'?0:''))+'" '+req+'></label>';
 }
