@@ -122,3 +122,80 @@
 .admin-modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.admin-modal-head h2{font-size:17px;margin:0}.admin-modal-head button{border:0;background:#f2f4f8;border-radius:8px;width:30px;height:30px;font-size:20px;cursor:pointer;color:#53647b}
 .admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.admin-field{display:flex;flex-direction:column;gap:7px;font-size:10px;font-weight:800;color:#53647b}.admin-field input,.admin-field textarea,.admin-field select{width:100%;border:1px solid #e2e8f0;border-radius:8px;padding:10px;font:500 10px Manrope;color:#102447;outline:none;background:#fff}.admin-field input:focus,.admin-field textarea:focus,.admin-field select:focus{border-color:#a92c83}.admin-field-wide{grid-column:1/-1}.admin-field.admin-check{flex-direction:row;align-items:center;gap:9px}.admin-field.admin-check input{width:16px;height:16px;accent-color:#a92c83}.admin-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 @media(max-width:600px){.admin-section-heading{align-items:flex-start;flex-direction:column}.admin-toolbar{align-items:flex-start;flex-direction:column}.admin-form-grid{grid-template-columns:1fr}.admin-modal-panel{padding:18px}.admin-field-wide{grid-column:auto}}
+
+
+/* ADA Admin readability update — preserve existing visual identity and layout */
+.admin-page,
+.admin-login-page{font-size:15px}
+.admin-side-label{font-size:11px;letter-spacing:1.3px}
+.admin-menu a{font-size:15px;padding:13px 13px}
+.admin-menu-icon{font-size:18px}
+.admin-sidebar-bottom strong,
+.admin-account strong{font-size:12px}
+.admin-sidebar-bottom small,
+.admin-account small{font-size:11px}
+.admin-logout{font-size:11px;padding:7px 11px}
+.admin-breadcrumb{font-size:11px}
+.admin-topbar h1{font-size:32px}
+.admin-public-link{font-size:13px;padding:12px 16px}
+.admin-eyebrow{font-size:11px}
+.admin-welcome h2{font-size:24px}
+.admin-welcome p{font-size:14px;line-height:1.75}
+.admin-stat-top{font-size:13px}
+.admin-stat-card>strong{font-size:30px}
+.admin-stat-card>small{font-size:12px}
+.admin-section-heading h2,
+.admin-note-card h2{font-size:19px}
+.admin-section-heading p,
+.admin-note-card p,
+.admin-note-card p{font-size:13px;line-height:1.75}
+.admin-preview-tag{font-size:10px}
+.admin-table th{font-size:11px;padding:14px 12px}
+.admin-table td{font-size:14px;padding:15px 12px}
+.admin-product strong{font-size:13px}
+.admin-product small{font-size:11px}
+.admin-badge{font-size:10px}
+.admin-muted{font-size:12px}
+.admin-category-list span{font-size:13px;padding:12px}
+.admin-category-list b{font-size:12px}
+.admin-note-foot{font-size:12px}
+.admin-footer{font-size:11px}
+.admin-primary-btn,
+.admin-secondary-btn{font-size:13px;padding:12px 16px}
+.admin-toolbar input{font-size:13px;height:42px}
+.admin-crud-message{font-size:13px;line-height:1.6}
+.admin-row-actions button{font-size:12px;padding:8px 11px}
+.admin-empty{font-size:14px!important}
+.admin-modal-panel{padding:26px}
+.admin-modal-head h2{font-size:20px}
+.admin-modal-head button{width:34px;height:34px;font-size:22px}
+.admin-form-grid{gap:16px}
+.admin-field{font-size:14px;gap:8px}
+.admin-field input,
+.admin-field textarea,
+.admin-field select{font-size:14px;padding:12px;min-height:44px}
+.admin-field textarea{min-height:92px}
+.admin-field.admin-check input{min-height:16px}
+.admin-modal-actions{gap:10px;margin-top:20px}
+.admin-login-card h1{font-size:30px}
+.admin-login-card>p{font-size:14px}
+.admin-login-card form label{font-size:13px}
+.admin-login-card input{font-size:14px;height:48px}
+.admin-password-wrap button{font-size:12px}
+.admin-login-error{font-size:13px}
+.admin-login-submit{font-size:14px}
+.admin-login-back{font-size:13px}
+.admin-login-foot{font-size:11px}
+@media(max-width:720px){
+  .admin-menu a{font-size:13px;padding:10px 11px}
+  .admin-topbar h1{font-size:27px}
+  .admin-public-link{font-size:11px}
+  .admin-welcome h2{font-size:21px}
+  .admin-welcome p{font-size:13px}
+  .admin-footer{font-size:10px}
+}
+@media(max-width:390px){
+  .admin-modal-panel{padding:18px}
+  .admin-field{font-size:13px}
+  .admin-field input,.admin-field textarea,.admin-field select{font-size:13px}
+}
