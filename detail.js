@@ -127,8 +127,8 @@
     document.title = (product.name || 'Detail Produk') + ' — ADA';
     const thumbnail = $('#productThumbnail');
     if (thumbnail) {
-      if (safeUrl(product.thumbnail_url)) thumbnail.src = product.thumbnail_url;
       thumbnail.alt = 'Tampilan ' + (product.name || 'produk ADA');
+      thumbnail.removeAttribute('src');
     }
 
     const { data: demos, error: dError } = await window.adaSupabase
@@ -146,6 +146,22 @@
 
     demoList.replaceChildren();
     const rows = demos || [];
+
+    // Use the product thumbnail when valid; fall back to a working demo screenshot.
+    if (thumbnail) {
+      const fallbackPreview = rows.map((demo) => safeUrl(demo.preview_image_url)).find(Boolean);
+      const productThumbnail = safeUrl(product.thumbnail_url);
+      const useFallback = () => {
+        if (fallbackPreview && thumbnail.dataset.fallbackApplied !== 'true') {
+          thumbnail.dataset.fallbackApplied = 'true';
+          thumbnail.src = fallbackPreview;
+        }
+      };
+      thumbnail.addEventListener('error', useFallback, { once: true });
+      if (productThumbnail) thumbnail.src = productThumbnail;
+      else useFallback();
+    }
+
     demoCount.textContent = rows.length + ' demo tersedia';
     if (!rows.length) {
       empty('Belum ada demo aktif untuk produk ini.');
