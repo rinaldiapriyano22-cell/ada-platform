@@ -20,13 +20,16 @@
     if (!slug) { nameEl.textContent = 'Produk tidak ditemukan'; descEl.textContent = 'Pilih produk melalui katalog ADA.'; empty('Tautan ini belum menyertakan identitas produk. Silakan kembali ke katalog.'); return; }
     if (!window.adaSupabase) { nameEl.textContent = 'Produk belum dapat dimuat'; descEl.textContent = 'Koneksi data belum tersedia.'; empty('Koneksi Supabase belum berhasil. Periksa konfigurasi dan muat ulang halaman.'); return; }
     const { data: product, error: pError } = await window.adaSupabase.from('products')
-      .select('id,name,slug,short_description,description,status,category_id').eq('slug', slug).maybeSingle();
+      .select('id,name,slug,short_description,description,status,category_id,thumbnail_url').eq('slug', slug).maybeSingle();
     if (pError || !product) {
       console.error('ADA product query:', pError); nameEl.textContent = 'Produk belum tersedia';
       descEl.textContent = 'Produk belum dapat diakses melalui katalog publik.';
       empty('Produk tidak ditemukan atau belum diizinkan untuk dibaca oleh pengunjung. Periksa status Published dan kebijakan RLS tabel products.'); return;
     }
     nameEl.textContent = product.name || 'Produk ADA';
+    const thumbnail = $('#productThumbnail');
+    if (thumbnail && product.thumbnail_url) thumbnail.src = product.thumbnail_url;
+    if (thumbnail) thumbnail.alt = `Tampilan ${product.name || 'produk ADA'}`;
     descEl.textContent = product.description || product.short_description || 'Informasi produk akan segera diperbarui.';
     document.title = `${product.name || 'Detail Produk'} — ADA`;
     const { data: demos, error: dError } = await window.adaSupabase.from('product_demos')
@@ -38,9 +41,9 @@
     if (!rows.length) { empty('Belum ada demo aktif untuk produk ini.'); return; }
     const demoIcon = (name) => {
       const key = (name || '').toLowerCase();
-      if (key.includes('admin')) return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      if (key.includes('guru') || key.includes('teacher')) return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 12v4.2c2.8 2.2 7.2 2.2 10 0V12M21 10v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="21" cy="18" r="1" fill="currentColor"/></svg>';
-      return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.4-3 2.4-4.8 5.5-4.8s5.1 1.8 5.5 4.8M16 5.5a3 3 0 0 1 0 5.8M17 14.5c2.2.5 3.4 2 3.7 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      if (key.includes('orang') || key.includes('parent')) return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="17" y="3" width="30" height="58" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><rect x="21" y="10" width="22" height="42" rx="2" fill="currentColor" opacity=".12"/><circle cx="32" cy="56" r="1.8" fill="currentColor"/></svg>';
+      if (key.includes('guru') || key.includes('teacher')) return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="8" width="50" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="12" y="13" width="40" height="28" rx="2" fill="currentColor" opacity=".12"/><path d="M3 52h58l-5 6H8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>';
+      return '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="7" width="54" height="39" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="10" y="12" width="44" height="29" rx="2" fill="currentColor" opacity=".12"/><path d="M2 52h60l-5 6H7z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>';
     };
     rows.forEach((demo, i) => {
       const card = document.createElement('article'); card.className = 'demo-card';
