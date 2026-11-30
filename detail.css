@@ -52,3 +52,13 @@
 .demo-icon svg{width:23px;height:23px;display:block}
 .demo-card:nth-child(2) .demo-icon{background:linear-gradient(145deg,#fff5df,#fceaf2);color:#a92c83}
 .demo-card:nth-child(3) .demo-icon{background:linear-gradient(145deg,#eaf7f1,#e9f0ff);color:#0b918b}
+
+/* Product-specific thumbnail in the Detail hero */
+.detail-visual{min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.detail-product-thumbnail{display:block;width:100%;max-width:540px;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid #e5ebf2;border-radius:20px;box-shadow:0 24px 58px rgba(16,36,71,.13)}
+/* Demo cards identify the device used for each role */
+.demo-icon{width:54px;height:54px;border-radius:14px;background:linear-gradient(145deg,#edf6ff,#e8f7f3);color:#1765a5}
+.demo-icon svg{width:34px;height:34px}
+.demo-card:nth-child(2) .demo-icon{background:linear-gradient(145deg,#fff5df,#fceaf2);color:#a92c83}
+.demo-card:nth-child(3) .demo-icon{background:linear-gradient(145deg,#eaf7f1,#e9f0ff);color:#0b918b}
+@media(max-width:850px){.detail-visual{min-height:0}.detail-product-thumbnail{max-width:620px}}
