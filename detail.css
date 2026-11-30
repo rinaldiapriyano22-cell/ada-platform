@@ -46,3 +46,9 @@
 .detail-wrap>.back-link:focus-visible{
   outline:3px solid rgba(8,170,166,.25);outline-offset:3px;
 }
+
+/* Consistent professional role icons for demo cards */
+.demo-icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#eef8ff,#e7f7f3);color:#1465a8;display:grid;place-items:center}
+.demo-icon svg{width:23px;height:23px;display:block}
+.demo-card:nth-child(2) .demo-icon{background:linear-gradient(145deg,#fff5df,#fceaf2);color:#a92c83}
+.demo-card:nth-child(3) .demo-icon{background:linear-gradient(145deg,#eaf7f1,#e9f0ff);color:#0b918b}
