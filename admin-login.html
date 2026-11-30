@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Login Admin — ADA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-login-page">
+  <main class="admin-login-shell">
+    <a class="admin-login-brand" href="index.html"><img src="assets/ada-brand.png" alt="Application Development Agency"></a>
+    <section class="admin-login-card">
+      <span class="admin-eyebrow">ADA WORKSPACE</span>
+      <h1>Login Admin</h1>
+      <p>Masuk untuk mengelola katalog dan demo aplikasi ADA.</p>
+      <form id="adminLoginForm">
+        <label for="adminEmail">Email</label>
+        <input id="adminEmail" name="email" type="email" autocomplete="username" required placeholder="Email admin">
+        <label for="adminPassword">Password</label>
+        <div class="admin-password-wrap">
+          <input id="adminPassword" name="password" type="password" autocomplete="current-password" required placeholder="Password" minlength="6">
+          <button type="button" id="togglePassword" aria-label="Tampilkan password">Lihat</button>
+        </div>
+        <p class="admin-login-error" id="loginError" role="alert" aria-live="polite"></p>
+        <button class="admin-login-submit" id="loginSubmit" type="submit">Masuk ke Admin <span>↗</span></button>
+      </form>
+      <a class="admin-login-back" href="index.html">← Kembali ke website ADA</a>
+    </section>
+    <p class="admin-login-foot">© 2026 Application Development Agency</p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-init.js"></script>
+  <script src="admin-login.js"></script>
+</body>
+</html>
